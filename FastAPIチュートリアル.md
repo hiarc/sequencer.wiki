@@ -21,3 +21,27 @@ https://fastapi.tiangolo.com/ja/tutorial/path-params/
 - APIアノテーションと自動ドキュメント生成
   - `(エンドポイント)/docs`：Swagger UI仕様書
   - `(エンドポイント)/redoc`：OpenAPI規約のスキーマ
+
+## リクエストボディ
+
+https://fastapi.tiangolo.com/ja/tutorial/body/
+
+- `Pydantic`の`BaseModel`をインポート `from pydantic import BaseModel`
+- メソッド引数にBaseModelの継承クラスを指定
+
+```python
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+class Track(BaseModel):
+  no: int
+  name: str
+  instrumentId: int
+  sequenseId: int
+
+app = FastAPI()
+
+@app.post("/v1.0/tracks")
+async def createTrack(track: Track):
+  return track
+```
