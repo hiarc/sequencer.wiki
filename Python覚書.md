@@ -13,6 +13,15 @@ for item in items:
     print(item.value)
 ```
 
+## List => String
+
+```python
+print(list)
+# ["A", "B", "C"]
+
+print(" ".join(list))
+# [A B C]
+```
 ## try-except
 
 try-catchに該当する構文。  
