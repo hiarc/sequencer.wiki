@@ -1,3 +1,20 @@
+## 命名規則
+
+名前をつけるもの | 命名規則 | 例
+-- | -- | --
+変数 | スネークケース | variable_name
+定数 | 全部大文字のスネークケース | CONSTANT_NAME
+グローバル変数 | スネークケース | global_variable_name
+関数 | スネークケース | function_name
+関数の引数 | スネークケース | function_parameter_name
+クラス | パスカルケース | ClassName
+インスタンス変数 | スネークケース | instance_variable_name
+メソッド | スネークケース | method_name
+パッケージ | スネークケース | package_name
+モジュール | スネークケース | module_name
+
+出典： https://python.softmoco.com/basics/python-naming-conventions.php
+
 ## インデント
 
 他言語と異なり、インデントの深さでブロックが決まることに注意。  
