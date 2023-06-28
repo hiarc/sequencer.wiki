@@ -4,6 +4,15 @@
 多くのライブラリで空白スペース4つとなっている。  
 決まりはなく、プロジェクト内で統一されていれば良い。
 
+## for~in
+
+要素数だけ繰り返す処理。
+
+```python
+for item in items:
+    print(item.value)
+```
+
 ## try-except
 
 try-catchに該当する構文。  
