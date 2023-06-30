@@ -37,9 +37,13 @@ class MyClass:
     # コンストラクタ
     __init__(self):
         # インスタンス属性
-        self.name = ""
+        self.name = "suzuki"
         self.lang = "ja"
-    
+        # 慣習的に、自クラス以外からアクセスさせたくないことを意味した属性
+        self._lang = "ja"   
+        # 自クラス以外からアクセスできないようにする
+        self.__lang = "ja"
+
     # staticメソッド
     @staticmethod
     def static_do():
@@ -58,6 +62,7 @@ class Child(Parent):
     pass
 
 ```
+参考： [なぜPythonにはgetter/setterがないのか？](https://qiita.com/tetsuro731/items/e6b1a28f3e9b6b158fb9)
 
 ## インターフェース
 
@@ -82,7 +87,9 @@ class MyClass(IMyClass):
     abstract_do(self):
         pass
 ```
-## for~in
+
+## 制御文
+### for~in
 
 要素数だけ繰り返す処理。
 
@@ -90,7 +97,7 @@ class MyClass(IMyClass):
 for item in items:
     print(item.value)
 ```
-## white
+### white
 
 条件がtrueの限り繰り返す処理。
 
@@ -98,6 +105,24 @@ for item in items:
 while len(list) > 0:
   list.pop(0)
 ```
+
+### match-case文
+
+他言語のswitch-case文に該当するが、様々なバリエーションがある。  
+
+```python
+number = 10
+
+match number:
+    case 0:
+        raise Exception('失敗')
+    # ここがマッチ 
+    case 10:
+        print('成功')
+    case _:
+        raise Exception('失敗')
+```
+参考：https://www.lifewithpython.com/2021/06/python-structual-pattern-matching.html
 
 ## List操作
 
@@ -216,21 +241,3 @@ print(isinstance(True, bool))
 print(isinstance(True, int))
 # True
 ```
-
-## match-case文
-
-他言語のswitch-case文に該当するが、様々なバリエーションがある。  
-
-```python
-number = 10
-
-match number:
-    case 0:
-        raise Exception('失敗')
-    # ここがマッチ 
-    case 10:
-        print('成功')
-    case _:
-        raise Exception('失敗')
-```
-参考：https://www.lifewithpython.com/2021/06/python-structual-pattern-matching.html
