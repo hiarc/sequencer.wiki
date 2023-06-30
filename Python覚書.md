@@ -21,7 +21,7 @@
 多くのライブラリで空白スペース4つとなっている。  
 決まりはなく、プロジェクト内で統一されていれば良い。
 
-## コメントアウト
+## コメント
 
 行中 `#` 以降はコメント扱いになる。
 
@@ -90,8 +90,56 @@ class MyClass(IMyClass):
 for item in items:
     print(item.value)
 ```
+## white
 
-## List => String
+条件がtrueの限り繰り返す処理。
+
+```python
+while len(list) > 0:
+  list.pop(0)
+```
+
+## List操作
+
+### 要素の追加
+
+```python
+list.append(item)
+```
+
+### 要素の参照
+
+```python
+# 先頭は0
+list[0]
+```
+
+### 要素の削除
+
+```python
+# clear()： 全削除
+list.clear()
+
+# pop(): 指定した位置の要素を削除し、値を取得
+# 先頭の要素は0
+list.pop(0)
+# 最後の要素は-1
+list.pop(-1)
+
+# remove(): 指定した値と同じ要素を検索し、最初の要素を削除
+# 存在しない場合はエラー
+list.remove("something")
+
+# del: 削除したい要素をインデックスで指定する。
+# 先頭の要素は0
+del list(0)
+# 最後の要素は-1
+del list(-1)
+```
+
+参考：https://note.nkmk.me/python-list-clear-pop-remove-del/#pop
+
+### List => String
 
 ```python
 print(list)
