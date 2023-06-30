@@ -130,3 +130,41 @@ finally:
 division by zero
 Done!
 ```
+
+## 型判定
+
+`type(判定対象)` で型を取得できる。
+
+```python
+def is_str(v):
+    return type(v) is str # 複数の型を判定したい場合は、in (Class1, Class2) とする
+
+print(is_str('string'))
+# True
+
+print(is_str(100))
+# False
+
+print(is_str([0, 1, 2]))
+# False
+```
+
+`instance(比較対象, クラス)`は比較対象が派生クラスのオブジェクトでも一致とみなす。  
+
+```python
+print(type(True))
+# <class 'bool'>
+
+print(type(True) is bool)
+# True
+
+print(type(True) is int)
+# False
+
+print(isinstance(True, bool))
+# True
+
+# Pythonの bool は int の派生クラス
+print(isinstance(True, int))
+# True
+```
