@@ -169,7 +169,20 @@ print(isinstance(True, int))
 # True
 ```
 
-＃＃ match-case文
+## match-case文
 
 他言語のswitch-case文に該当するが、様々なバリエーションがある。  
+
+```python
+number = 10
+
+match number:
+    case 0:
+        raise Exception('失敗')
+    # ここがマッチ 
+    case 10:
+        print('成功')
+    case _:
+        raise Exception('失敗')
+```
 参考：https://www.lifewithpython.com/2021/06/python-structual-pattern-matching.html
