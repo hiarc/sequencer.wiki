@@ -168,3 +168,8 @@ print(isinstance(True, bool))
 print(isinstance(True, int))
 # True
 ```
+
+＃＃ match-case文
+
+他言語のswitch-case文に該当するが、様々なバリエーションがある。  
+参考：https://www.lifewithpython.com/2021/06/python-structual-pattern-matching.html
