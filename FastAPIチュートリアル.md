@@ -51,4 +51,9 @@ async def createTrack(track: Track):
 https://fastapi.tiangolo.com/tutorial/request-files/
 
 `UploadFIle`で受け取るとファイル名などのメタデータ込みでファイルをそのまま扱える。  
+`multipart/form-data`形式で送信する。  
+
 `bytes`でも受け取れるが、メモリ上に内容を全て展開するため大きいファイルを扱うためには不向き。  
+
+Base64形式にしてJsonで送信するという方法も取れる。
+参考： https://qiita.com/mserizawa/items/7f1b9e5077fd3a9d336b
