@@ -25,69 +25,6 @@
 
 行中 `#` 以降はコメント扱いになる。
 
-## クラス
-
-```python
-
-# 通常のクラス
-class MyClass:
-    # static属性
-    staticValue = "static"
-
-    # コンストラクタ
-    __init__(self):
-        # インスタンス属性
-        self.name = "suzuki"
-        self.lang = "ja"
-        # 慣習的に、自クラス以外からアクセスさせたくないことを意味した属性
-        self._lang = "ja"   
-        # 自クラス以外からアクセスできないようにする
-        self.__lang = "ja"
-
-    # staticメソッド
-    @staticmethod
-    def static_do():
-        print(MyClass.staticValue)
-
-    # インスタンスメソッド
-    def do(self):
-        print(self.name)
-
-# 派生クラス
-class Parent:
-    # 内容が存在しない場合は pass でブロックを閉じる
-    pass
-
-class Child(Parent):
-    pass
-
-```
-参考： [なぜPythonにはgetter/setterがないのか？](https://qiita.com/tetsuro731/items/e6b1a28f3e9b6b158fb9)
-
-## インターフェース
-
-```python
-
-# インターフェースを定義するために ABC を利用する
-from abc import ABC
-
-# インターフェース
-class IMyClass(ABC):
-    # 抽象クラス
-    @abstractmethod
-    def abstract_do(self):
-        pass
-
-# 具象クラス
-class MyClass(IMyClass):
-    __init__(self):
-        pass
-
-    # 抽象メソッドの実装
-    abstract_do(self):
-        pass
-```
-
 ## 制御文
 ### for~in
 
@@ -204,7 +141,72 @@ division by zero
 Done!
 ```
 
-## 型判定
+## クラス
+
+### クラス
+
+```python
+
+# 通常のクラス
+class MyClass:
+    # static属性
+    staticValue = "static"
+
+    # コンストラクタ
+    __init__(self):
+        # インスタンス属性
+        self.name = "suzuki"
+        self.lang = "ja"
+        # 慣習的に、自クラス以外からアクセスさせたくないことを意味した属性
+        self._lang = "ja"   
+        # 自クラス以外からアクセスできないようにする
+        self.__lang = "ja"
+
+    # staticメソッド
+    @staticmethod
+    def static_do():
+        print(MyClass.staticValue)
+
+    # インスタンスメソッド
+    def do(self):
+        print(self.name)
+
+# 派生クラス
+class Parent:
+    # 内容が存在しない場合は pass でブロックを閉じる
+    pass
+
+class Child(Parent):
+    pass
+
+```
+参考： [なぜPythonにはgetter/setterがないのか？](https://qiita.com/tetsuro731/items/e6b1a28f3e9b6b158fb9)
+
+### インターフェース
+
+```python
+
+# インターフェースを定義するために ABC を利用する
+from abc import ABC
+
+# インターフェース
+class IMyClass(ABC):
+    # 抽象クラス
+    @abstractmethod
+    def abstract_do(self):
+        pass
+
+# 具象クラス
+class MyClass(IMyClass):
+    __init__(self):
+        pass
+
+    # 抽象メソッドの実装
+    abstract_do(self):
+        pass
+```
+
+### オブジェクトの型判定
 
 `type(判定対象)` で型を取得できる。
 
