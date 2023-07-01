@@ -45,3 +45,10 @@ app = FastAPI()
 async def createTrack(track: Track):
   return track
 ```
+
+## ファイルアップロード
+
+https://fastapi.tiangolo.com/tutorial/request-files/
+
+`UploadFIle`で受け取るとファイル名などのメタデータ込みでファイルをそのまま扱える。  
+`bytes`でも受け取れるが、メモリ上に内容を全て展開するため大きいファイルを扱うためには不向き。  
