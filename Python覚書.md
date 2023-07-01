@@ -167,6 +167,11 @@ class MyClass:
     def static_do():
         print(MyClass.staticValue)
 
+    # classメソッド ※staticメソッドとの違いは、第一引数からそのクラス自身にアクセスできる
+    @classmethod
+    def class_do(class):
+        pass
+
     # インスタンスメソッド
     def do(self):
         print(self.name)
