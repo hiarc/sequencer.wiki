@@ -164,7 +164,7 @@ division by zero
 Done!
 ```
 
-## クラス
+## クラスとインスタンス
 
 ### クラス
 
@@ -234,7 +234,7 @@ class MyClass(IMyClass):
         pass
 ```
 
-### オブジェクトの型判定
+### インスタンスの型判定
 
 `type(判定対象)` で型を取得できる。
 
@@ -271,3 +271,14 @@ print(isinstance(True, bool))
 print(isinstance(True, int))
 # True
 ```
+
+### hasattr()
+
+対象のインスタンスが属性を持っているならTrueを返す。
+
+```
+obj.value = 1
+hasattr(obj, value)
+# True
+```
+参考：https://docs.python.org/ja/3/library/functions.html#hasattr
