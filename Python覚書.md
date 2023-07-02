@@ -26,6 +26,7 @@
 行中 `#` 以降はコメント扱いになる。
 
 ## 制御文
+
 ### for~in
 
 要素数だけ繰り返す処理。
@@ -34,7 +35,29 @@
 for item in items:
     print(item.value)
 ```
-### white
+
+### 内包表記
+
+リストに対して同じ処理をしたい場合に有効。  
+`list(オブジェクト.メソッド() for オブジェクト名 in リスト名)`
+
+```
+class Obj:
+  def __init__(self, value):
+    self.value = value
+    
+  def add(self, v):
+    self.value += v
+    
+li = list([Obj(1), Obj(3), Obj(5)])
+list(o.add(2) for o in li)
+# [3, 5, 7]
+```
+
+パフォーマンスは、内包表記　＞　map()　＞　for文  
+参考：[Pythonでfor文とlambdaの書き方＆速度を比較してみた](https://sionff.hatenablog.jp/entry/2017/12/29/063000)
+
+### while
 
 条件がtrueの限り繰り返す処理。
 
